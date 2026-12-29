@@ -20,6 +20,8 @@ Run **`make`** in the repository. The menu shows actions for your platform.
 Type to search, use the arrows to select and press Enter to run. After an action,
 press Enter to return or `q` to quit. Esc closes the list. Without fzf, Make shows help.
 
+![Interactive make menu on macOS with the doctor command selected](docs/images/make-tui.png)
+
 | Task | Command |
 |---|---|
 | Browse configuration files and preview code | `make config` |

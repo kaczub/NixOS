@@ -20,6 +20,8 @@ W katalogu repozytorium wpisz **`make`**. Menu dobiera akcje do systemu.
 Zacznij pisać nazwę, wybierz strzałkami i naciśnij Enter. Po wykonaniu akcji
 Enter wraca do menu, a `q` kończy pracę. Esc zamyka listę. Bez fzf zobaczysz pomoc.
 
+![Menu make na macOS z zaznaczoną diagnostyką komputera](docs/images/make-tui.png)
+
 | Chcę… | Polecenie |
 |---|---|
 | Znaleźć ustawienie i podejrzeć kod | `make config` |
