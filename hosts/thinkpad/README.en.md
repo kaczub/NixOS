@@ -33,7 +33,7 @@ Noctalia as the shell. The configuration uses the shared Home Manager and
 
 Home Manager module split:
 
-- `hm-modules/shared` — fish, git, direnv, neovim, Zed, CLI.
+- `hm-modules/shared` — fish, git, direnv, Neovim, Yazi, CLI.
 - `hm-modules/linux` — niri, Noctalia, GTK/dconf, XDG, GUI packages.
 - `hm-modules/darwin` — not imported on this host.
 

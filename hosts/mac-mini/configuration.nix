@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  profile,
+  ...
+}: {
   imports = [
     ./defaults.nix
     ./homebrew.nix
@@ -10,9 +14,9 @@
   # Nix jest zarządzany przez Determinate (moduł `determinate` w flake.nix),
   # dlatego nie używamy tutaj opcji `nix.*`.
   system.stateVersion = 7;
-  system.primaryUser = "kamil";
+  system.primaryUser = profile.username;
 
-  users.users.kamil.home = "/Users/kamil";
+  users.users.${profile.username}.home = "/Users/${profile.username}";
 
   networking = {
     hostName = "mac-mini";

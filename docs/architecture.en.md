@@ -47,7 +47,7 @@ flowchart TD
 
     SH --> FISH[fish + plugins]
     SH --> GIT[git / direnv]
-    SH --> EDIT[neovim / Zed]
+    SH --> EDIT[Neovim / Yazi]
     SH --> CLI[CLI packages]
 
     LX --> NIRI[niri]
@@ -75,12 +75,12 @@ build niri on macOS.
 
 | File | Role |
 |---|---|
-| `hosts/thinkpad/configuration.nix` | imports `hosts/shared`, hardware and disko; sets the hostname |
-| `hosts/thinkpad/home.nix` | shared base + `hm-modules/linux`, per-host home directory |
+| `hosts/thinkpad/configuration.nix` | imports `hosts/shared`, hardware; sets the hostname |
+| `hosts/thinkpad/home.nix` | shared base + `hm-modules/linux` |
 | `hosts/mac-mini/configuration.nix` | `hostPlatform`, `stateVersion = 7`, `primaryUser`, fish, fonts |
 | `hosts/mac-mini/homebrew.nix` | casks and brews |
 | `hosts/mac-mini/defaults.nix` | `system.defaults`, keyboard |
-| `hosts/mac-mini/home.nix` | shared base + `hm-modules/darwin`, per-host home directory |
+| `hosts/mac-mini/home.nix` | shared base + `hm-modules/darwin` |
 
 Home Manager is wired in as a system module:
 
@@ -89,6 +89,11 @@ Home Manager is wired in as a system module:
 
 Both use `useGlobalPkgs = true` and `useUserPackages = true`, so HM packages go
 into the system-managed user profile.
+
+In [flake.nix](../flake.nix), `profile` holds the account name, display name
+and Git identity. Both hosts call `mkHome` with their own home module.
+Edit package handling and the backup extension once in `mkHome`. Home Manager
+reads the username and home directory from the host account.
 
 ## State versions
 
@@ -120,17 +125,16 @@ The ThinkPad still runs upstream Nix through NixOS.
 3. Add `home.nix` importing `../../home.nix` and the right platform module.
 4. Add a `nixosConfigurations.<name>` or `darwinConfigurations.<name>` output
    in `flake.nix`.
-5. Set `homeDirectory` in `hosts/<name>/home.nix`.
+5. Add `(mkHome ./hosts/<name>/home.nix)` and pass `profile` via `specialArgs`.
 6. Run `nix flake check --all-systems`.
 
 ## Package rules
 
 - **CLI → nixpkgs.** `ripgrep`, `fd`, `bat`, `yazi`, `lazygit`, `ffmpeg`, etc.
-- **GUI → casks on macOS.** Spotify, Discord, VS Code, Obsidian, etc.
+- **GUI → casks on macOS.** Brave, Discord, VS Code, Obsidian, etc.
 - **Do not duplicate.** If something is in `shared/packages.nix`, do not add
   the same tool to `homebrew.brews`.
-- **Nix is the source of truth.** Manual `brew install` packages outside the
-  list are caught by `cleanup = "check"`.
+- `cleanup = "none"` preserves manually installed packages.
 
 ## Verification
 

@@ -1,13 +1,12 @@
 {...}: {
-  # Aplikacja Ghostty jest instalowana jako cask (hosts/mac-mini/homebrew.nix).
-  # Tutaj tylko konfiguracja i integracja z fish.
   programs.ghostty = {
     enable = true;
+    # Ghostty instaluje Homebrew (hosts/mac-mini/homebrew.nix).
     package = null;
     enableFishIntegration = true;
 
-      settings = {
-      # SF Mono jako podstawowy; Nerd Font jako fallback dla ikon w promptach.
+    settings = {
+      # JetBrainsMono Nerd Font uzupełnia ikony w prompcie.
       font-family = [
         "SF Mono"
         "JetBrainsMono Nerd Font"
@@ -15,15 +14,15 @@
       font-size = 13;
       font-thicken = true;
 
-      # Frosted glass w stylu macOS.
-      background-opacity = 0.85;
+      # Wygląd okna
+      background-opacity = 0.90;
       background-blur = true;
       macos-titlebar-style = "transparent";
-      window-padding-x = 12;
-      window-padding-y = 12;
+      window-padding-x = 16;
+      window-padding-y = 14;
       window-padding-balance = true;
 
-      # Stały ciemny schemat kolorów.
+      # Paleta kolorów
       background = "#1f2428";
       foreground = "#d1d5da";
       selection-background = "#244262";
@@ -49,8 +48,8 @@
         "15=#fafbfc"
       ];
 
-      # Zachowanie i klawisze w stylu Maca.
-      macos-option-as-alt = true;
+      # Klawiatura, kursor i schowek
+      macos-option-as-alt = "left";
       cursor-style = "block";
       cursor-style-blink = false;
       copy-on-select = "clipboard";

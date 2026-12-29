@@ -97,8 +97,9 @@ cd ~/Documents/NixOS
 
 ### 5. Build the locked configuration
 
-`make mac-build` builds the system using the `darwin-rebuild` package from
-this flake. Both use the inputs committed in `flake.lock`.
+`make mac-build` builds the locked Darwin system into `./result`. It uses
+`nom build` when available and `nix build` on first install. Activation uses
+the flake’s `darwin-rebuild`.
 
 ```console
 make mac-build
@@ -173,7 +174,7 @@ defaults read -g NSGlassTintAmount
 | `hm-modules/darwin/ghostty.nix` | Ghostty configuration |
 | `hm-modules/darwin/fastfetch.nix` | symlink to the fastfetch config |
 | `hm-modules/darwin/fastfetch.jsonc` | `macos_small` logo, OS/CPU/RAM/disk modules |
-| `home.nix` (root) | shared HM base: username, stateVersion, shared |
+| `home.nix` (root) | shared HM base: stateVersion, shared |
 
 ## Homebrew: casks, brews and cleanup
 
@@ -290,18 +291,30 @@ Managed in `hosts/mac-mini/defaults.nix`.
 
 [revaljonathan/wallpapers](https://github.com/revaljonathan/wallpapers)
 
+## Dock apps
+
+Edit `dockApps` in [the Darwin module](../../hm-modules/darwin/default.nix).
+During activation Home Manager replaces pinned apps with the installed entries
+in list order. Manually pinned extras disappear from the Dock. Apps stay on disk
+and folders stay pinned. Run `make mac` again after installing an optional app.
+If no listed app exists, the current layout stays in place.
+
 ## Fish, Ghostty, fastfetch
 
 - Fish and plugins: [docs/fish.en.md](../../docs/fish.en.md).
 - Ghostty: SF Mono 13 + JetBrains Nerd Font fallback, fixed dark scheme
-  (#1f2428 background), frosted glass, padding 12.
+  (#1f2428 background), frosted glass, 90% opacity, 16 × 14 px padding.
 - Fastfetch: `hm-modules/darwin/fastfetch.jsonc`, `macos_small` logo.
 
-> `macos-option-as-alt = true` in Ghostty takes Option away for Alt. Polish
-> characters (`Option+a`, etc.) will not work in the terminal. If you need
-> them, use `macos-option-as-alt = "left"`.
+Left Option acts as Alt. Right Option stays available for Polish characters.
+After activation, open a fresh Fish session and try `ll`, `gs`, `y` and `v`.
 
 ## Maintenance
+
+Use `make` for the interactive menu or `make help` for a list. After the first
+activation, run `make diff` to build and compare `/run/current-system` with
+`./result` using nvd. This compares Nix packages. Review Homebrew and defaults
+in `git diff` separately. Run `make mac` to apply changes.
 
 ```console
 make mac           # darwin-rebuild switch

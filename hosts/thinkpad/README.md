@@ -33,7 +33,7 @@ jako shellem. Konfiguracja korzysta ze wspólnego Home Managera i modułów
 
 Podział modułów Home Managera:
 
-- `hm-modules/shared` — fish, git, direnv, neovim, Zed, CLI.
+- `hm-modules/shared` — fish, git, direnv, Neovim, Yazi, CLI.
 - `hm-modules/linux` — niri, Noctalia, GTK/dconf, XDG, pakiety GUI.
 - `hm-modules/darwin` — nie jest importowany na tym hoście.
 

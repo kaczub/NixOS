@@ -1,38 +1,45 @@
 {pkgs, ...}: {
-  # Narzędzia CLI i TUI wspólne dla NixOS i macOS.
-  # Aplikacje GUI są instalowane per host (nixpkgs na Linuksie, casks na macOS).
   home.packages = with pkgs; [
-    # Terminal i narzędzia CLI
-    fastfetch
-    btop
-    ripgrep
-    fd
+    # Pliki i wyszukiwanie
     bat
     eza
-    lazygit
+    fd
+    ripgrep
 
-    # TUI
-    yazi
-    cmatrix
-    pipes
-    glow
-    rainfrog
-
-    # Sieć i media
-    yt-dlp
-    ffmpeg
-
-    # Zależności Yazi: podgląd PDF/video, archiwa, JSON
+    # Podgląd i archiwa w Yazi
+    _7zz
     chafa
+    ffmpeg
     jq
     poppler-utils
     resvg
-    _7zz
 
-    # Edytory i IDE
+    # Programowanie
+    lazygit
     opencode
+    rainfrog
 
-    # Bezpieczeństwo
+    # Terminal i monitorowanie systemu
+    btop
+    cmatrix
+    fastfetch
+    glow
+    pipes
+
+    # Budowanie i porównywanie generacji Nixa
+    nix-output-monitor
+    nvd
+
+    # Pobieranie multimediów
+    yt-dlp
+
+    # Hasła
     bitwarden-cli
   ];
+
+  programs.yazi = {
+    enable = true;
+    enableFishIntegration = true;
+    shellWrapperName = "y";
+  };
 }

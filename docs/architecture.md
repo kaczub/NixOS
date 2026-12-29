@@ -47,7 +47,7 @@ flowchart TD
 
     SH --> FISH[fish + pluginy]
     SH --> GIT[git / direnv]
-    SH --> EDIT[neovim / Zed]
+    SH --> EDIT[Neovim / Yazi]
     SH --> CLI[pakiety CLI]
 
     LX --> NIRI[niri]
@@ -63,7 +63,7 @@ Zasada jest prosta:
 
 - `hm-modules/shared` — działa na obu systemach, bez założeń o Waylandzie
   ani o Darwinie.
-- `hm-modules/linux` — niri, Noctalia, GTK/dconf, polskie katalogi XDG,
+- `hm-modules/linux` — niri, Noctalia, GTK/dconf, angielskie katalogi XDG,
   pakiety GUI z nixpkgs.
 - `hm-modules/darwin` — Ghostty, fastfetch, PATH dla fisha, pakiety
   specyficzne dla macOS.
@@ -75,12 +75,12 @@ prób budowania niri na macOS.
 
 | Plik | Rola |
 |---|---|
-| `hosts/thinkpad/configuration.nix` | importuje `hosts/shared`, hardware i disko; ustawia hostname |
-| `hosts/thinkpad/home.nix` | wspólna baza + `hm-modules/linux`, katalog domowy per host |
+| `hosts/thinkpad/configuration.nix` | importuje `hosts/shared`, hardware; ustawia hostname |
+| `hosts/thinkpad/home.nix` | wspólna baza + `hm-modules/linux` |
 | `hosts/mac-mini/configuration.nix` | `hostPlatform`, `stateVersion = 7`, `primaryUser`, fish, fonty |
 | `hosts/mac-mini/homebrew.nix` | casks i brews |
 | `hosts/mac-mini/defaults.nix` | `system.defaults`, klawiatura |
-| `hosts/mac-mini/home.nix` | wspólna baza + `hm-modules/darwin`, katalog domowy per host |
+| `hosts/mac-mini/home.nix` | wspólna baza + `hm-modules/darwin` |
 
 Home Manager jest podłączony jako moduł systemowy:
 
@@ -89,6 +89,11 @@ Home Manager jest podłączony jako moduł systemowy:
 
 W obu przypadkach `useGlobalPkgs = true` i `useUserPackages = true`, więc
 pakiety HM trafiają do profilu użytkownika zarządzanego przez system.
+
+W [flake.nix](../flake.nix) sekcja `profile` przechowuje login, imię i dane Git.
+Każdy host wywołuje `mkHome` ze swoim modułem domowym. Obsługę pakietów
+i rozszerzenie kopii zapasowej zmieniasz raz w `mkHome`. Home Manager
+pobiera login i katalog domowy z konta systemowego.
 
 ## Wersje stanu
 
@@ -119,17 +124,16 @@ Na ThinkPadzie nadal działa upstream Nix z NixOS.
 3. Dodaj `home.nix` importujący `../../home.nix` i właściwy moduł platformy.
 4. W `flake.nix` dodaj output `nixosConfigurations.<nazwa>` albo
    `darwinConfigurations.<nazwa>`.
-5. Ustaw `homeDirectory` w `hosts/<nazwa>/home.nix`.
+5. Dodaj `(mkHome ./hosts/<nazwa>/home.nix)` i przekaż `profile` przez `specialArgs`.
 6. Uruchom `nix flake check --all-systems`.
 
 ## Zasady pakietów
 
 - **CLI → nixpkgs.** `ripgrep`, `fd`, `bat`, `yazi`, `lazygit`, `ffmpeg` itd.
-- **GUI → casks na macOS.** Spotify, Discord, VS Code, Obsidian itd.
+- **GUI → casks na macOS.** Brave, Discord, VS Code, Obsidian itd.
 - **Nie duplikuj.** Jeśli coś jest w `shared/packages.nix`, nie dodawaj tego
   samego do `homebrew.brews`.
-- **Nix jest źródłem prawdy.** Ręczne `brew install` spoza listy będzie
-  widoczne przy `cleanup = "check"`.
+- `cleanup = "none"` zachowuje pakiety zainstalowane ręcznie.
 
 ## Weryfikacja
 

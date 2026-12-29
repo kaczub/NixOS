@@ -183,7 +183,7 @@ wallpaper_scheme = "m3-monochrome"
     enable_builtin_templates = true
     enable_community_templates = true
     builtin_ids = [ "btop", "gtk3", "gtk4", "ghostty", "kitty", "niri" ]
-    community_ids = [ "discord", "libreoffice", "neovim", "zed", "prismlauncher", "steam", "fzf" ]
+    community_ids = [ "discord", "libreoffice", "neovim", "prismlauncher", "steam", "fzf" ]
 
 [widget.audio_visualizer]
 bands = 10

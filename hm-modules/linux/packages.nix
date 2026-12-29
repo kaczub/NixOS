@@ -1,49 +1,41 @@
 {pkgs, ...}: {
-  # Pakiety, które mają sens tylko na Linuksie (GUI, Wayland, GNOME).
   home.packages = with pkgs; [
-    # Komunikacja i przeglądarki
+    # WWW i komunikacja
     brave-origin
-    vesktop
     telegram-desktop
+    vesktop
 
     # Multimedia
-    spotify
-    ncspot
     cava
+    ncspot
+    spotify
 
     # Dokumenty i obrazy
-    papers
-    loupe
-
-    # Biuro
     libreoffice
+    loupe
+    papers
+
+    # Terminal i czcionki
+    kitty
+    nerd-fonts.jetbrains-mono
+
+    # Pliki i narzędzia systemowe
+    file
+    file-roller
+    gnome-calculator
+    nautilus
+    wl-clipboard
+
+    # Programowanie
+    # Odpowiednik android-tools na macOS to cask android-platform-tools.
+    android-tools
+    opencode-desktop
+    vscode
+
+    # Hasła
+    bitwarden-desktop
 
     # Gry
     prismlauncher
-
-    # Terminal
-    kitty
-
-    # Pliki i narzędzia systemowe
-    nautilus
-    gnome-calculator
-    file-roller
-    file
-
-    # Schowek Wayland
-    wl-clipboard
-
-    # Urządzenia mobilne (na macOS odpowiednikiem jest cask android-platform-tools)
-    android-tools
-
-    # Edytory i IDE
-    vscode
-    opencode-desktop
-
-    # Bezpieczeństwo
-    bitwarden-desktop
-
-    # Czcionki
-    nerd-fonts.jetbrains-mono
   ];
 }

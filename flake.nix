@@ -29,7 +29,26 @@
     nix-darwin,
     determinate,
     ...
-  } @ inputs: {
+  }: let
+    profile = {
+      username = "kamil";
+      fullName = "Kamil";
+      git = {
+        name = "kaczub";
+        email = "170130290+kaczub@users.noreply.github.com";
+      };
+    };
+
+    mkHome = homeModule: {
+      home-manager = {
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        backupFileExtension = "bak";
+        extraSpecialArgs = {inherit profile;};
+        users.${profile.username} = import homeModule;
+      };
+    };
+  in {
     formatter = {
       x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
       aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.alejandra;
@@ -40,26 +59,20 @@
     nixosConfigurations = {
       thinkpad = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        specialArgs = {inherit inputs;};
+        specialArgs = {inherit profile;};
         modules = [
           disko.nixosModules.disko
           ./hosts/thinkpad/disko.nix
           ./hosts/thinkpad/configuration.nix
 
           home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "bak";
-            home-manager.extraSpecialArgs = {inherit inputs;};
-            home-manager.users.kamil = import ./hosts/thinkpad/home.nix;
-          }
+          (mkHome ./hosts/thinkpad/home.nix)
         ];
       };
     };
 
     darwinConfigurations."mac-mini" = nix-darwin.lib.darwinSystem {
-      specialArgs = {inherit inputs;};
+      specialArgs = {inherit profile;};
       modules = [
         ./hosts/mac-mini/configuration.nix
 
@@ -68,13 +81,7 @@
         determinate.darwinModules.default
 
         home-manager.darwinModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "bak";
-          home-manager.extraSpecialArgs = {inherit inputs;};
-          home-manager.users.kamil = import ./hosts/mac-mini/home.nix;
-        }
+        (mkHome ./hosts/mac-mini/home.nix)
       ];
     };
   };

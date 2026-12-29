@@ -3,15 +3,13 @@
     enable = true;
     enableFishIntegration = true;
 
-    # Nie usuwamy pakietów spoza listy. Po skompletowaniu listy można
-    # zmienić na "check" (bezpieczniejsze niż "zap").
+    # Pakiety zainstalowane ręcznie pozostają po aktywacji.
     onActivation = {
       cleanup = "none";
       autoUpdate = false;
       upgrade = false;
     };
 
-    # Formuły Homebrew dla Maca.
     brews = [
       "f3"
       "gh"
@@ -22,33 +20,43 @@
       "uv"
     ];
 
-    # Aplikacje macOS oraz pakiety dystrybuowane jako caski.
     casks = [
-      "android-platform-tools"
-      "appcleaner"
-      "betterdisplay"
-      "bitwarden"
+      # WWW i komunikacja
       "brave-browser"
-      "chatgpt"
-      "codex" # Codex CLI
       "discord"
-      "ghostty"
       "google-chrome"
+      "whatsapp"
+
+      # Multimedia i notatki
       "handbrake-app"
-      "keka"
-      "localsend"
-      "lunar-client"
-      "macusb"
       "obs"
       "obsidian"
+
+      # Programowanie
+      "android-platform-tools"
+      "chatgpt"
+      "codex"
+      "ghostty"
       "opencode-desktop"
-      "openmtp"
-      "prismlauncher"
-      "protonvpn"
-      "sanesidebuttons"
-      "steam"
       "visual-studio-code"
-      "whatsapp"
+
+      # Pliki i narzędzia systemowe
+      "appcleaner"
+      "betterdisplay"
+      "keka"
+      "localsend"
+      "macusb"
+      "openmtp"
+      "sanesidebuttons"
+
+      # Hasła i prywatność
+      "bitwarden"
+      "protonvpn"
+
+      # Gry
+      "lunar-client"
+      "prismlauncher"
+      "steam"
     ];
 
     masApps = {

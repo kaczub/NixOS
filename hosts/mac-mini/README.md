@@ -96,8 +96,10 @@ cd ~/Documents/NixOS
 
 ### 5. Zbuduj konfigurację z lockfile’a
 
-`make mac-build` buduje system za pomocą pakietu `darwin-rebuild` z tego
-flake’a. Oba korzystają z wejść zapisanych w repo w `flake.lock`.
+`make mac-build` buduje system z wersjami przypiętymi w `flake.lock`.
+Link `./result` wskazuje wynik. Gdy dostępny jest `nom`, zobaczysz postęp
+w nix-output-monitor. Pierwszy build działa przez `nix build`. Aktywacja
+używa `darwin-rebuild` z flake’a.
 
 ```console
 make mac-build
@@ -172,7 +174,7 @@ defaults read -g NSGlassTintAmount
 | `hm-modules/darwin/ghostty.nix` | konfiguracja Ghostty |
 | `hm-modules/darwin/fastfetch.nix` | symlink do configu fastfetch |
 | `hm-modules/darwin/fastfetch.jsonc` | logo `macos_small`, moduły OS/CPU/RAM/disk |
-| `home.nix` (root) | wspólna baza HM: username, stateVersion, shared |
+| `home.nix` (root) | wspólna baza HM: stateVersion, shared |
 
 ## Homebrew: casks, brews i cleanup
 
@@ -289,18 +291,31 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 
 [revaljonathan/wallpapers](https://github.com/revaljonathan/wallpapers)
 
+## Aplikacje w Docku
+
+Kolejność zmienisz w `dockApps` w [module Darwina](../../hm-modules/darwin/default.nix).
+Podczas aktywacji Home Manager zastępuje przypięte aplikacje dostępnymi pozycjami
+z listy. Ręcznie dodane ikony spoza listy znikną z Docka. Programy pozostaną
+na dysku, a katalogi pozostaną przypięte. Po doinstalowaniu aplikacji wykonaj
+ponownie `make mac`. Jeśli nie ma żadnej aplikacji z listy, obecny układ zostaje.
+
 ## Fish, Ghostty, fastfetch
 
 - Fish i pluginy: [docs/fish.md](../../docs/fish.md).
 - Ghostty: SF Mono 13 + JetBrains Nerd Font fallback, stały ciemny schemat
-  (#1f2428 tło), frosted glass, padding 12.
+  (#1f2428 tło), frosted glass, krycie 90%, odstępy 16 × 14 px.
 - Fastfetch: `hm-modules/darwin/fastfetch.jsonc`, logo `macos_small`.
 
-> `macos-option-as-alt = true` w Ghostty zabiera Option do Alt. Polskie znaki
-> (`Option+a` itd.) nie będą działać w terminalu. Jeśli ich potrzebujesz,
-> ustaw `macos-option-as-alt = "left"`.
+Lewy Option działa jako Alt. Prawy Option zostaje do wpisywania polskich znaków.
+Po aktywacji otwórz nową sesję Fish i wypróbuj `ll`, `gs`, `y` i `v`.
 
 ## Utrzymanie
+
+Wpisz `make`, by otworzyć menu, lub `make help`, by zobaczyć listę poleceń.
+Po pierwszej aktywacji `make diff` buduje system i przez nvd porównuje
+`/run/current-system` z `./result`. To porównanie pakietów Nix. Zmiany
+Homebrew i preferencji macOS sprawdź osobno przez `git diff`.
+Aby zastosować zmiany, użyj `make mac`.
 
 ```console
 make mac           # darwin-rebuild switch

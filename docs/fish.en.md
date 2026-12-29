@@ -8,6 +8,7 @@ Shared shell configuration for NixOS and macOS.
 
 - [Where the config lives](#where-the-config-lives)
 - [Plugins](#plugins)
+- [Shortcuts](#shortcuts)
 - [fzf](#fzf)
 - [zoxide](#zoxide)
 - [Fisher](#fisher)
@@ -33,11 +34,26 @@ Home Manager generates `~/.config/fish/config.fish` and plugin files under
 | Plugin | Source | Role |
 |---|---|---|
 | `hydro` | `pkgs.fishPlugins.hydro` | async Git-aware prompt |
-| `fzf.fish` | `pkgs.fishPlugins.fzf-fish` | fzf key bindings: Ctrl+R, Ctrl+T, Alt+C |
+| `fzf.fish` | `pkgs.fishPlugins.fzf-fish` | fzf key bindings: Ctrl+R, Ctrl+Alt+F, Ctrl+Alt+L |
 | `autopair` | `pkgs.fishPlugins.autopair` | automatic bracket and quote pairing |
 | `done` | `pkgs.fishPlugins.done` | notification after long commands |
 
 All of them live in `hm-modules/shared/fish.nix`, so they work on both hosts.
+
+## Shortcuts
+
+Type an abbreviation and press Space to expand it before running the command.
+
+| Input | Expansion |
+|---|---|
+| `l`, `ll`, `lt` | eza icons, detailed listing, two-level tree |
+| `gs`, `gd`, `gl`, `lg` | Git status, diff, graph, Lazygit |
+| `ff`, `bt`, `v` | Fastfetch, btop, Neovim |
+| `nf`, `nd`, `ns`, `nc` | nix flake, develop, shell, flake check --no-build |
+
+Run `y` to open Yazi and return to Fish in the directory you selected.
+Use `yazi` to keep the original directory. Neovim handles `vi`, `vim`,
+`EDITOR` and `VISUAL`. Start a new login session after switching generations.
 
 ## fzf
 
@@ -62,12 +78,7 @@ Enabling both would duplicate shortcuts and could conflict.
 programs.zoxide.enable = true;
 ```
 
-Home Manager installs `zoxide` and adds fish initialization. Homebrew has a
-separate `zoxide` copy — remove it if you want to avoid a duplicate in `PATH`:
-
-```console
-brew uninstall zoxide
-```
+Home Manager initializes zoxide in Fish. Use `z folder` to jump to a known directory.
 
 ## Fisher
 
@@ -134,7 +145,10 @@ Important: `src` must point to a directory with `conf.d/`, `functions/` and
 ```console
 fish --version
 functions -q fish_prompt
-functions -q fzf_file
+functions -q fzf_configure_bindings
+functions -q y
+abbr --show
+echo $EDITOR
 zoxide --version
 ```
 

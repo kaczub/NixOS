@@ -1,8 +1,12 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  profile,
+  ...
+}: {
   # Konto użytkownika.
-  users.users.kamil = {
+  users.users.${profile.username} = {
     isNormalUser = true;
-    description = "Kamil";
+    description = profile.fullName;
     shell = pkgs.fish;
     extraGroups = ["networkmanager" "wheel" "input"];
   };

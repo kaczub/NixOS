@@ -1,13 +1,13 @@
 {
   binds = {
-    # Uruchamianie
+    # Uruchamianie aplikacji
     "Mod+T".spawn = ["kitty"];
-    "Mod+Space".spawn = ["noctalia" "msg" "panel-toggle" "launcher"];
     "Mod+S".spawn = ["spotify"];
     "Mod+W".spawn = ["brave-origin"];
     "Mod+E".spawn = ["nautilus"];
 
-    # Noctalia
+    # Panele i akcje Noctalii
+    "Mod+Space".spawn = ["noctalia" "msg" "panel-toggle" "launcher"];
     "Mod+P" = {
       _props = {repeat = false;};
       spawn = ["noctalia" "msg" "panel-toggle" "session"];
@@ -60,29 +60,12 @@
       _props = {repeat = false;};
       spawn = ["noctalia" "msg" "panel-toggle" "control-center" "weather"];
     };
-    "Mod+Shift+Print" = {
-      _props = {repeat = false;};
-      spawn = ["noctalia" "msg" "screenshot-region"];
-    };
-    "Mod+Ctrl+Print" = {
-      _props = {repeat = false;};
-      spawn = ["noctalia" "msg" "screenshot-window"];
-    };
 
-    # Mikrofon
-    "XF86AudioMicMute" = {
-      _props = {
-        allow-when-locked = true;
-        repeat = false;
-      };
-      spawn = ["noctalia" "msg" "mic-mute"];
-    };
-
-    # Zamykanie / wyjście
+    # Zamykanie okien i wyjście z niri
     "Mod+Q".close-window = {};
     "Mod+Shift+E".quit = {};
 
-    # Fokus: kolumny (lewo/prawo) i okna (góra/dół)
+    # Fokus kolumn i okien
     "Mod+Left".focus-column-left = {};
     "Mod+Right".focus-column-right = {};
     "Mod+Up".focus-window-up = {};
@@ -92,7 +75,7 @@
     "Mod+K".focus-window-up = {};
     "Mod+J".focus-window-down = {};
 
-    # Przenoszenie: kolumny i okna
+    # Przenoszenie kolumn i okien
     "Mod+Ctrl+Left".move-column-left = {};
     "Mod+Ctrl+Right".move-column-right = {};
     "Mod+Ctrl+Up".move-window-up = {};
@@ -102,7 +85,7 @@
     "Mod+Ctrl+K".move-window-up = {};
     "Mod+Ctrl+J".move-window-down = {};
 
-    # Pierwsza / ostatnia kolumna
+    # Pierwsza i ostatnia kolumna
     "Mod+Home".focus-column-first = {};
     "Mod+End".focus-column-last = {};
     "Mod+Ctrl+Home".move-column-to-first = {};
@@ -128,7 +111,7 @@
     "Mod+Shift+Ctrl+K".move-column-to-monitor-up = {};
     "Mod+Shift+Ctrl+L".move-column-to-monitor-right = {};
 
-    # Obszary robocze 1-9
+    # Obszary robocze 1–9
     "Mod+1".focus-workspace = 1;
     "Mod+2".focus-workspace = 2;
     "Mod+3".focus-workspace = 3;
@@ -148,7 +131,7 @@
     "Mod+Ctrl+8".move-column-to-workspace = 8;
     "Mod+Ctrl+9".move-column-to-workspace = 9;
 
-    # Obszary robocze góra/dół
+    # Nawigacja po obszarach roboczych
     "Mod+U".focus-workspace-down = {};
     "Mod+I".focus-workspace-up = {};
     "Mod+Ctrl+U".move-column-to-workspace-down = {};
@@ -162,12 +145,11 @@
     "Mod+Shift+Page_Down".move-workspace-down = {};
     "Mod+Shift+Page_Up".move-workspace-up = {};
 
-    # Maksymalizacja / pełny ekran / floating
+    # Maksymalizacja i pełny ekran
     "Mod+F".maximize-column = {};
     "Mod+Shift+F".fullscreen-window = {};
-    "Mod+Shift+Space".toggle-window-floating = {};
 
-    # Rozmiar okna
+    # Rozmiar i pozycja kolumn oraz okien
     "Mod+R".switch-preset-column-width = {};
     "Mod+Shift+R".switch-preset-column-width-back = {};
     "Mod+Ctrl+Shift+R".switch-preset-window-height = {};
@@ -181,21 +163,29 @@
     "Mod+C".center-column = {};
     "Mod+Ctrl+C".center-visible-columns = {};
 
-    # Składanie kolumn
+    # Grupowanie okien w kolumnach i kartach
     "Mod+BracketLeft".consume-or-expel-window-left = {};
     "Mod+BracketRight".consume-or-expel-window-right = {};
     "Mod+Comma".consume-window-into-column = {};
     "Mod+Period".expel-window-from-column = {};
     "Mod+Tab".toggle-column-tabbed-display = {};
 
-    # Okna floating
+    # Okna pływające
     "Mod+V".toggle-window-floating = {};
+    "Mod+Shift+Space".toggle-window-floating = {};
     "Mod+Alt+V".switch-focus-between-floating-and-tiling = {};
 
-    # Przegląd
+    # Przegląd obszarów roboczych
     "Mod+O".toggle-overview = {};
 
-    # Multimedia (przez Noctalia IPC)
+    # Dźwięk i jasność (Noctalia)
+    "XF86AudioMicMute" = {
+      _props = {
+        allow-when-locked = true;
+        repeat = false;
+      };
+      spawn = ["noctalia" "msg" "mic-mute"];
+    };
     "XF86AudioRaiseVolume" = {
       _props = {allow-when-locked = true;};
       spawn = ["noctalia" "msg" "volume-up"];
@@ -217,8 +207,18 @@
       spawn = ["noctalia" "msg" "brightness-down"];
     };
 
-    # Różne
-    "Mod+Shift+Slash".show-hotkey-overlay = {};
+    # Zrzuty ekranu
     "Print".screenshot = {};
+    "Mod+Shift+Print" = {
+      _props = {repeat = false;};
+      spawn = ["noctalia" "msg" "screenshot-region"];
+    };
+    "Mod+Ctrl+Print" = {
+      _props = {repeat = false;};
+      spawn = ["noctalia" "msg" "screenshot-window"];
+    };
+
+    # Podgląd skrótów
+    "Mod+Shift+Slash".show-hotkey-overlay = {};
   };
 }

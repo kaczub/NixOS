@@ -8,6 +8,7 @@ Wspólna konfiguracja powłoki dla NixOS i macOS.
 
 - [Gdzie jest konfiguracja](#gdzie-jest-konfiguracja)
 - [Pluginy](#pluginy)
+- [Skróty](#skróty)
 - [fzf](#fzf)
 - [zoxide](#zoxide)
 - [Fisher](#fisher)
@@ -33,11 +34,26 @@ w `~/.config/fish/conf.d/`.
 | Plugin | Źródło | Rola |
 |---|---|---|
 | `hydro` | `pkgs.fishPlugins.hydro` | prompt z asynchronicznym statusem gita |
-| `fzf.fish` | `pkgs.fishPlugins.fzf-fish` | keybindingi fzf: Ctrl+R, Ctrl+T, Alt+C |
+| `fzf.fish` | `pkgs.fishPlugins.fzf-fish` | keybindingi fzf: Ctrl+R, Ctrl+Alt+F, Ctrl+Alt+L |
 | `autopair` | `pkgs.fishPlugins.autopair` | automatyczne domykanie nawiasów i cudzysłowów |
 | `done` | `pkgs.fishPlugins.done` | powiadomienie po długim poleceniu |
 
 Wszystkie są w `hm-modules/shared/fish.nix`, więc działają na obu hostach.
+
+## Skróty
+
+Wpisz skrót i naciśnij spację, żeby zobaczyć pełne polecenie przed wykonaniem.
+
+| Skrót | Działanie |
+|---|---|
+| `l`, `ll`, `lt` | eza z ikonami, szczegóły, drzewo do dwóch poziomów |
+| `gs`, `gd`, `gl`, `lg` | status Git, różnice, graf commitów, Lazygit |
+| `ff`, `bt`, `v` | Fastfetch, btop, Neovim |
+| `nf`, `nd`, `ns`, `nc` | nix flake, develop, shell, flake check --no-build |
+
+Wpisz `y`, aby otworzyć Yazi i po wyjściu wrócić do Fish w wybranym katalogu.
+Bezpośrednie `yazi` zachowa katalog startowy. Neovim obsługuje `vi`, `vim`,
+`EDITOR` i `VISUAL`. Po zmianie generacji otwórz nową sesję logowania.
 
 ## fzf
 
@@ -61,12 +77,7 @@ Włączenie obu naraz dublowałoby skróty i mogło powodować konflikty.
 programs.zoxide.enable = true;
 ```
 
-Home Manager instaluje `zoxide` i dopisuje inicjalizację do fisha. Brew ma
-osobną kopię `zoxide` — jeśli chcesz uniknąć duplikatu w `PATH`, usuń ją:
-
-```console
-brew uninstall zoxide
-```
+Home Manager inicjuje zoxide w Fish. Wpisz `z katalog`, aby przejść do znanego katalogu.
 
 ## Fisher
 
@@ -133,7 +144,10 @@ Ważne: `src` ma wskazywać katalog ze strukturą `conf.d/`, `functions/`,
 ```console
 fish --version
 functions -q fish_prompt
-functions -q fzf_file
+functions -q fzf_configure_bindings
+functions -q y
+abbr --show
+echo $EDITOR
 zoxide --version
 ```
 
