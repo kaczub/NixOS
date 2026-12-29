@@ -17,7 +17,6 @@
       # Wygląd okna
       background-opacity = 0.90;
       background-blur = true;
-      macos-titlebar-style = "transparent";
       window-padding-x = 16;
       window-padding-y = 14;
       window-padding-balance = true;
@@ -50,7 +49,6 @@
 
       # Klawiatura, kursor i schowek
       macos-option-as-alt = "left";
-      cursor-style = "block";
       cursor-style-blink = false;
       copy-on-select = "clipboard";
       mouse-hide-while-typing = true;

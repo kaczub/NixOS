@@ -1,11 +1,6 @@
 {...}: {
   system.defaults = {
     dock = {
-      orientation = "bottom";
-      autohide = false;
-      magnification = true;
-      tilesize = 55; # ok. 35% suwaka rozmiaru
-      largesize = 61; # ok. 40% suwaka powiększenia
       show-recents = false;
       mineffect = "genie"; # efekt dżina przy pomniejszaniu
       wvous-tl-corner = 2; # lewy górny róg: Mission Control
@@ -48,8 +43,6 @@
 
     CustomUserPreferences = {
       NSGlobalDomain = {
-        AppleAccentColor = -1; # Graphite
-        NSGlassTintAmount = 0.75; # Liquid Glass ~75%
         AppleActionOnDoubleClick = "Maximize"; # dwuklik w pasek okna: wypełnienie
       };
       "com.apple.dock" = {

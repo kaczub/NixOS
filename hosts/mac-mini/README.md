@@ -124,8 +124,7 @@ chsh -s /run/current-system/sw/bin/fish
 
 ### 8. Wyloguj się i zaloguj ponownie
 
-To domyka ustawienia, które procesy czytają przy starcie: dark mode, akcent,
-Liquid Glass i część Finder/Control Center.
+Wyloguj się i zaloguj ponownie, żeby odświeżyć tryb ciemny i ustawienia Findera.
 
 ### 9. Uprawnienia macOS
 
@@ -159,7 +158,6 @@ fish --version
 fastfetch
 brew list --cask | wc -l
 spctl --status
-defaults read -g NSGlassTintAmount
 ```
 
 ## Co jest zarządzane
@@ -248,8 +246,6 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 
 | Ustawienie | Klucz / efekt |
 |---|---|
-| Dock na dole, bez autohide | `orientation = "bottom"`, `autohide = false` |
-| Rozmiar / powiększenie | `tilesize = 55` (35%), `largesize = 61` (40%), `magnification = true` |
 | Minimalizacja efektem dżina | `mineffect = "genie"` |
 | Dwuklik w pasek: wypełnienie | `AppleActionOnDoubleClick = "Maximize"` |
 | Bez ostatnich/sugerowanych | `show-recents = false` |
@@ -258,8 +254,6 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 | Finder: szukaj w bieżącym folderze | `FXDefaultSearchScope = "SCcf"` |
 | Finder: Cmd+Q | `QuitMenuItem = true` |
 | Dark mode | `AppleInterfaceStyle = "Dark"` |
-| Graphite accent | `AppleAccentColor = -1` |
-| Liquid Glass ~75% | `NSGlassTintAmount = 0.75` |
 | Key repeat | `KeyRepeat = 2`, `InitialKeyRepeat = 15` |
 | Bez autokorekty tekstu | `NSAutomatic* = false` (6 kluczy) |
 | Screenshoty do schowka | `screencapture.target = "clipboard"` |
@@ -283,7 +277,7 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 
 - Dock jest restartowany przez `darwin-rebuild` — zmiany widoczne od razu.
 - Finder: `killall Finder`.
-- Dark mode, akcent, Liquid Glass — najlepiej wylogować się.
+- Tryb ciemny może wymagać wylogowania.
 - Ręczna zmiana suwaka w UI zostanie nadpisana przy następnym switchu dla
   kluczy zarządzanych przez Nix.
 
@@ -302,7 +296,7 @@ ponownie `make mac`. Jeśli nie ma żadnej aplikacji z listy, obecny układ zost
 ## Fish, Ghostty, fastfetch
 
 - Fish i pluginy: [docs/fish.md](../../docs/fish.md).
-- Ghostty: SF Mono 13 + JetBrains Nerd Font fallback, stały ciemny schemat
+- Ghostty: SF Mono 13 + JetBrains Nerd Font fallback, własna ciemna paleta
   (#1f2428 tło), frosted glass, krycie 90%, odstępy 16 × 14 px.
 - Fastfetch: `hm-modules/darwin/fastfetch.jsonc`, logo `macos_small`.
 
@@ -369,8 +363,7 @@ Sprawdź `/etc/shells` i wykonaj `chsh -s /run/current-system/sw/bin/fish`.
 `environment.shells` w `configuration.nix` dodaje tam fisha.
 
 **Defaults nie działają**
-Dock restartuje się sam; Finder wymaga `killall Finder`; dark mode, akcent
-i Liquid Glass — wylogowania.
+Dock restartuje się automatycznie. Finder możesz uruchomić ponownie przez `killall Finder`.
 
 ## Sprawdzenie konfiguracji
 

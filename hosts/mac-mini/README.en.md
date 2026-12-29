@@ -124,8 +124,7 @@ chsh -s /run/current-system/sw/bin/fish
 
 ### 8. Log out and back in
 
-This finalizes settings that processes read at startup: dark mode, accent
-color, Liquid Glass, and parts of Finder/Control Center.
+Log out and back in to refresh dark mode and Finder settings.
 
 ### 9. macOS permissions
 
@@ -159,7 +158,6 @@ fish --version
 fastfetch
 brew list --cask | wc -l
 spctl --status
-defaults read -g NSGlassTintAmount
 ```
 
 ## What is managed
@@ -248,8 +246,6 @@ Managed in `hosts/mac-mini/defaults.nix`.
 
 | Setting | Key / effect |
 |---|---|
-| Dock at the bottom, no autohide | `orientation = "bottom"`, `autohide = false` |
-| Size / magnification | `tilesize = 55` (35%), `largesize = 61` (40%), `magnification = true` |
 | Genie minimize effect | `mineffect = "genie"` |
 | Double-click title bar: fill | `AppleActionOnDoubleClick = "Maximize"` |
 | No recent/suggested apps | `show-recents = false` |
@@ -258,8 +254,6 @@ Managed in `hosts/mac-mini/defaults.nix`.
 | Finder: search current folder | `FXDefaultSearchScope = "SCcf"` |
 | Finder: Cmd+Q | `QuitMenuItem = true` |
 | Dark mode | `AppleInterfaceStyle = "Dark"` |
-| Graphite accent | `AppleAccentColor = -1` |
-| Liquid Glass ~75% | `NSGlassTintAmount = 0.75` |
 | Key repeat | `KeyRepeat = 2`, `InitialKeyRepeat = 15` |
 | No text autocorrection | `NSAutomatic* = false` (6 keys) |
 | Screenshots to clipboard | `screencapture.target = "clipboard"` |
@@ -283,7 +277,7 @@ Managed in `hosts/mac-mini/defaults.nix`.
 
 - Dock is restarted by `darwin-rebuild` — changes are visible immediately.
 - Finder: `killall Finder`.
-- Dark mode, accent, Liquid Glass — log out.
+- Dark mode may require signing out.
 - Manual slider changes are overwritten by the next switch for keys managed by
   Nix.
 
@@ -302,7 +296,7 @@ If no listed app exists, the current layout stays in place.
 ## Fish, Ghostty, fastfetch
 
 - Fish and plugins: [docs/fish.en.md](../../docs/fish.en.md).
-- Ghostty: SF Mono 13 + JetBrains Nerd Font fallback, fixed dark scheme
+- Ghostty: SF Mono 13 + JetBrains Nerd Font fallback, custom dark palette
   (#1f2428 background), frosted glass, 90% opacity, 16 × 14 px padding.
 - Fastfetch: `hm-modules/darwin/fastfetch.jsonc`, `macos_small` logo.
 
@@ -369,8 +363,7 @@ Check `/etc/shells` and run
 `configuration.nix` adds fish there.
 
 **Defaults do not apply**
-Dock restarts automatically; Finder needs `killall Finder`; dark mode, accent,
-and Liquid Glass need a logout.
+Dock restarts automatically. To restart Finder, run `killall Finder`.
 
 ## Configuration check
 
