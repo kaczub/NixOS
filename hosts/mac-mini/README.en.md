@@ -243,7 +243,7 @@ Managed in `hosts/mac-mini/defaults.nix`.
 |---|---|
 | Double-click title bar: fill | `AppleActionOnDoubleClick = "Maximize"` |
 | No recent/suggested apps | `show-recents = false` |
-| Top-left hot corner | `wvous-tl-corner = 2` + `wvous-tl-modifier = 0` |
+| Top-left hot corner | `wvous-tl-corner = 2` (Mission Control) |
 | Finder: extensions, folders first | `AppleShowAllExtensions`, `_FXSortFoldersFirst` |
 | Finder: search current folder | `FXDefaultSearchScope = "SCcf"` |
 | Finder: Cmd+Q | `QuitMenuItem = true` |

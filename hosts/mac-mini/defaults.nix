@@ -11,8 +11,6 @@
       _FXSortFoldersFirst = true;
       FXDefaultSearchScope = "SCcf";
       QuitMenuItem = true;
-      # Zostaje dla zgodności; ukrywaniem na macOS 27 steruje WindowManager.
-      CreateDesktop = true;
     };
 
     NSGlobalDomain = {
@@ -32,23 +30,11 @@
       NSAutomaticInlinePredictionEnabled = false;
     };
 
-    # Klik w tapetę odsłania pulpit. Ikony są widoczne domyślnie —
-    # jeśli były ukryte, patrz README (jednorazowe `defaults write`).
-    WindowManager.EnableStandardClickToShowDesktop = true;
-
     screencapture.target = "clipboard";
 
     screensaver.askForPassword = true;
 
-    CustomUserPreferences = {
-      NSGlobalDomain = {
-        AppleActionOnDoubleClick = "Maximize"; # dwuklik w pasek okna: wypełnienie
-      };
-      "com.apple.dock" = {
-        "wvous-tl-modifier" = 0; # hot corner bez modyfikatora
-        "wvous-tr-corner" = 0; # wyczyść stary hot corner (prawy górny)
-      };
-    };
+    CustomUserPreferences.NSGlobalDomain.AppleActionOnDoubleClick = "Maximize";
   };
 
   system.keyboard = {

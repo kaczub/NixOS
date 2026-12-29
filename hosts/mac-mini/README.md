@@ -243,7 +243,7 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 |---|---|
 | Dwuklik w pasek: wypełnienie | `AppleActionOnDoubleClick = "Maximize"` |
 | Bez ostatnich/sugerowanych | `show-recents = false` |
-| Hot corner lewy górny | `wvous-tl-corner = 2` + `wvous-tl-modifier = 0` |
+| Hot corner lewy górny | `wvous-tl-corner = 2` (Mission Control) |
 | Finder: rozszerzenia, foldery na górze | `AppleShowAllExtensions`, `_FXSortFoldersFirst` |
 | Finder: szukaj w bieżącym folderze | `FXDefaultSearchScope = "SCcf"` |
 | Finder: Cmd+Q | `QuitMenuItem = true` |
