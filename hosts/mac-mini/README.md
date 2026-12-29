@@ -166,7 +166,7 @@ spctl --status
 |---|---|
 | `hosts/mac-mini/configuration.nix` | `hostPlatform`, `stateVersion = 7`, hostname, `primaryUser`, fish, fonty, pakiety systemowe |
 | `hosts/mac-mini/home.nix` | Home Manager + `hm-modules/darwin` |
-| `hosts/mac-mini/homebrew.nix` | caski, formuły, `masApps`, `onActivation.cleanup` |
+| `hosts/mac-mini/homebrew.nix` | caski, formuły, `masApps` |
 | `hosts/mac-mini/defaults.nix` | `system.defaults`, klawiatura |
 | `hm-modules/darwin/default.nix` | PATH fisha |
 | `hm-modules/darwin/ghostty.nix` | konfiguracja Ghostty |
@@ -180,11 +180,6 @@ spctl --status
 homebrew = {
   enable = true;
   enableFishIntegration = true;
-  onActivation = {
-    cleanup = "none";
-    autoUpdate = false;
-    upgrade = false;
-  };
 };
 ```
 
@@ -246,7 +241,6 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 
 | Ustawienie | Klucz / efekt |
 |---|---|
-| Minimalizacja efektem dżina | `mineffect = "genie"` |
 | Dwuklik w pasek: wypełnienie | `AppleActionOnDoubleClick = "Maximize"` |
 | Bez ostatnich/sugerowanych | `show-recents = false` |
 | Hot corner lewy górny | `wvous-tl-corner = 2` + `wvous-tl-modifier = 0` |

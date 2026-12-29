@@ -2,7 +2,6 @@
   system.defaults = {
     dock = {
       show-recents = false;
-      mineffect = "genie"; # efekt dżina przy pomniejszaniu
       wvous-tl-corner = 2; # lewy górny róg: Mission Control
     };
 

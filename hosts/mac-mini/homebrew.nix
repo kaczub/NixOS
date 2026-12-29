@@ -3,13 +3,6 @@
     enable = true;
     enableFishIntegration = true;
 
-    # Pakiety zainstalowane ręcznie pozostają po aktywacji.
-    onActivation = {
-      cleanup = "none";
-      autoUpdate = false;
-      upgrade = false;
-    };
-
     brews = [
       "f3"
       "gh"
