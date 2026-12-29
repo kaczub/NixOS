@@ -17,7 +17,7 @@ How the flake, Home Manager and host modules fit together.
 
 ## Flake
 
-`flake.nix` exposes two system outputs and one shared formatter.
+`flake.nix` exports two host configurations, formatters and the macOS bootstrap package.
 
 | Input | Role |
 |---|---|
@@ -31,6 +31,7 @@ How the flake, Home Manager and host modules fit together.
 |---|---|
 | `nixosConfigurations.thinkpad` | NixOS, `x86_64-linux` |
 | `darwinConfigurations.mac-mini` | macOS, `aarch64-darwin` |
+| `packages.aarch64-darwin.darwin-rebuild` | `darwin-rebuild` for macOS installation and updates |
 | `formatter.x86_64-linux` | alejandra on the ThinkPad |
 | `formatter.aarch64-darwin` | alejandra on the Mac |
 
@@ -78,7 +79,7 @@ build niri on macOS.
 | `hosts/thinkpad/home.nix` | shared base + `hm-modules/linux`, per-host home directory |
 | `hosts/mac-mini/configuration.nix` | `hostPlatform`, `stateVersion = 7`, `primaryUser`, fish, fonts |
 | `hosts/mac-mini/homebrew.nix` | casks and brews |
-| `hosts/mac-mini/defaults.nix` | `system.defaults`, Gatekeeper, keyboard |
+| `hosts/mac-mini/defaults.nix` | `system.defaults`, keyboard |
 | `hosts/mac-mini/home.nix` | shared base + `hm-modules/darwin`, per-host home directory |
 
 Home Manager is wired in as a system module:
@@ -136,11 +137,11 @@ The ThinkPad still runs upstream Nix through NixOS.
 ```console
 # on the ThinkPad
 nix flake check --no-build
-sudo nixos-rebuild build --flake .#thinkpad
+make linux-build
 
 # on the Mac
 nix flake check --no-build
-darwin-rebuild build --flake .#mac-mini
+make mac-build
 ```
 
 `--all-systems` checks both hosts from either machine:

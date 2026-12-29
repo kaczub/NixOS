@@ -81,7 +81,9 @@ or dconf on macOS.
 | Goal | Linux | macOS |
 |---|---|---|
 | Switch the system | `make update` | `make mac` |
-| Build without activating | `make test` | `make mac-build` |
+| Build without activating | `make linux-build` | `make mac-build` |
+| Activate for the current boot | `make test` | — |
+| Garbage-collect while keeping generations | `make clean` | `make clean` |
 | Roll back | — | `make mac-rollback` |
 | Check the flake | `make check` | `make check-all` |
 | Format | `make fmt` | `make fmt` |

@@ -43,8 +43,8 @@ Manager. Ten dokument opisuje **instalację od zera** i utrzymanie maszyny.
 ```mermaid
 flowchart LR
     HB[Homebrew] --> DN[Determinate Nix]
-    DN --> LOCK[nix flake lock]
-    LOCK --> SW[darwin-rebuild switch]
+    DN --> BUILD[make mac-build]
+    BUILD --> SW[make mac]
     SW --> FISH[chsh fish]
     FISH --> OUT[logout / restart]
     OUT --> MAN[manual: Apple Watch, locale, Control Center]
@@ -94,29 +94,25 @@ git clone <adres-repo> ~/Documents/NixOS
 cd ~/Documents/NixOS
 ```
 
-### 5. Uzupełnij lockfile
+### 5. Zbuduj konfigurację z lockfile’a
 
-Repo używa `nix-darwin` i `determinate`, więc pierwszy raz trzeba je dopisać
-do `flake.lock`:
+`make mac-build` buduje system za pomocą pakietu `darwin-rebuild` z tego
+flake’a. Oba korzystają z wejść zapisanych w repo w `flake.lock`.
 
 ```console
-nix flake lock
+make mac-build
 ```
 
 ### 6. Pierwszy switch
 
-```console
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#mac-mini
-```
-
-Jeśli `sudo` nie widzi `nix`:
+Przed pierwszym switchem zaloguj się w Mac App Store, żeby Homebrew mógł
+zainstalować [aplikacje z `masApps`](#mac-app-store-masapps).
 
 ```console
-sudo /nix/var/nix/profiles/default/bin/nix run \
-  nix-darwin/master#darwin-rebuild -- switch --flake .#mac-mini
+make mac
 ```
 
-Pierwszy switch może potrwać — pobiera Nixa, casks i buduje profil.
+Pierwszy switch aktywuje konfigurację i instaluje zadeklarowane aplikacje.
 
 ### 7. Fish jako powłoka logowania
 
@@ -147,7 +143,7 @@ Przy pierwszym `darwin-rebuild` mogą pojawić się dialogi TCC. W razie potrzeb
 | „Show When Active” dla Focus/Mirroring/Display/Sound/Now Playing | System Settings → Menu Bar |
 | Timer w menu barze | System Settings → Menu Bar (jeśli dostępny) |
 | Aplikacje poza Nixem | [Ręczna instalacja aplikacji](#ręczna-instalacja-aplikacji) |
-| FileVault | System Settings → Privacy & Security |
+| FileVault i Gatekeeper | System Settings → Privacy & Security |
 
 Apple Watch unlock wymaga tego samego Apple Account, 2FA, Wi-Fi/BT i kodu na
 zegarku. To parowanie kluczy, nie zwykły preference — dlatego nie ma tego
@@ -170,8 +166,8 @@ defaults read -g NSGlassTintAmount
 |---|---|
 | `hosts/mac-mini/configuration.nix` | `hostPlatform`, `stateVersion = 7`, hostname, `primaryUser`, fish, fonty, pakiety systemowe |
 | `hosts/mac-mini/home.nix` | Home Manager + `hm-modules/darwin` |
-| `hosts/mac-mini/homebrew.nix` | casks i brews, `onActivation.cleanup` |
-| `hosts/mac-mini/defaults.nix` | `system.defaults`, Gatekeeper, klawiatura |
+| `hosts/mac-mini/homebrew.nix` | caski, formuły, `masApps`, `onActivation.cleanup` |
+| `hosts/mac-mini/defaults.nix` | `system.defaults`, klawiatura |
 | `hm-modules/darwin/default.nix` | PATH fisha |
 | `hm-modules/darwin/ghostty.nix` | konfiguracja Ghostty |
 | `hm-modules/darwin/fastfetch.nix` | symlink do configu fastfetch |
@@ -194,23 +190,24 @@ homebrew = {
 
 ### Casks
 
-<details>
-<summary>Pełna lista</summary>
-
-`android-platform-tools`, `appcleaner`, `betterdisplay`, `bitwarden`,
-`brave-browser`, `discord`, `ghostty`, `google-chrome`, `handbrake-app`,
-`keka`, `lunar-client`, `macusb`, `obs`, `obsidian`, `opencode-desktop`,
-`prismlauncher`, `protonvpn`, `sanesidebuttons`, `steam`,
-`visual-studio-code`, `whatsapp`.
-
-</details>
+Lista jest w [homebrew.nix](homebrew.nix). Cask `chatgpt` instaluje aplikację
+ChatGPT z Codexem, a `codex` dodaje osobne polecenie w terminalu.
 
 ### Brews
 
-`f3`, `gh`, `mpv`, `nmap`, `node`, `uv`.
+`f3`, `gh`, `mpv`, `nicotine-plus`, `nmap`, `node`, `uv`. Nicotine+ uruchomisz poleceniem `nicotine`.
 
 Reszta CLI (`bat`, `eza`, `fastfetch`, `fish`, `fzf`, `lazygit`, `zoxide`)
 jest z Nixa.
+
+
+### Mac App Store (`masApps`)
+
+Przed pierwszym switchem zaloguj się w Mac App Store na swoje konto Apple.
+nix-darwin wpisuje identyfikatory aplikacji do Brewfile. Homebrew Bundle używa
+`mas`, żeby doinstalować Amphetamine i uBlock Origin Lite. Jeśli App Store
+poprosi o potwierdzenie, pobierz aplikację raz w sklepie. Po instalacji włącz
+uBlock Origin Lite w Safari → Ustawienia → Rozszerzenia.
 
 ### `onActivation.cleanup`
 
@@ -219,7 +216,7 @@ jest z Nixa.
 | `"none"` | Nie rusza pakietów spoza Brewfile. **Obecne ustawienie.** |
 | `"check"` | Sprawdza, czy nie ma pakietów/tapów spoza Brewfile. Jeśli są — **przerywa aktywację** i wypisuje listę. Niczego nie usuwa. |
 | `"uninstall"` | Usuwa pakiety spoza Brewfile (`brew uninstall`). |
-| `"zap"` | Usuwa pakiety i pozostałości po casks. **Uwaga:** w połączeniu z `masApps` potrafi usunąć wszystkie aplikacje z App Store. |
+| `"zap"` | Usuwa pakiety i pozostałości po caskach, w tym powiązane pliki aplikacji. |
 
 `"check"` to weryfikacja, nie sprzątanie. Warto ją włączyć **po ustabilizowaniu
 listy** (albo na czystej maszynie), bo:
@@ -231,19 +228,17 @@ listy** (albo na czystej maszynie), bo:
 
 ## Ręczna instalacja aplikacji
 
-Tych aplikacji nie ma w Nixie ani w casks — instalujesz je sam:
+Te aplikacje instalujesz ręcznie.
 
 | Aplikacja | Skąd |
 |---|---|
-| Adobe Lightroom | Adobe Creative Cloud |
-| Microsoft Office LTSC (Word, Excel, PowerPoint; Access tylko w Windows VM) | Microsoft 365 admin center / VLSC |
-| Amphetamine | App Store |
-| uBlock Origin Lite | App Store |
-| Nicotine+ | ręcznie |
-| DisableCtrlClick | ręcznie |
-| Python 3.14 | python.org |
-
-App Store wymaga Apple ID, Office — ważnej umowy VL, Lightroom — konta Adobe.
+| FileZilla | [FileZilla Client, Apple Silicon](https://filezilla-project.org/download.php?show_all=1) |
+| qBittorrent | [Oficjalne wydania](https://www.qbittorrent.org/download). Cask Homebrew jest wyłączony. |
+| DaVinci Resolve | [Instalator Blackmagic Design](https://www.blackmagicdesign.com/products/davinciresolve) |
+| Adobe Lightroom | Adobe Creative Cloud i konto Adobe. Homebrew udostępnia instalator `adobe-creative-cloud`. |
+| Microsoft Office LTSC (Word, Excel, PowerPoint) | Microsoft 365 admin center i VL Serializer do aktywacji. Cask `microsoft-office` może zainstalować Office. |
+| DisableCtrlClick | Instalacja ręczna |
+| Python | [python.org](https://www.python.org/downloads/macos/) |
 
 ## macOS defaults
 
@@ -267,7 +262,6 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 | Bez autokorekty tekstu | `NSAutomatic* = false` (6 kluczy) |
 | Screenshoty do schowka | `screencapture.target = "clipboard"` |
 | Caps Lock → Escape | `system.keyboard` |
-| Gatekeeper „wszystkie” | activation: `spctl --global-disable` |
 
 ### Co wymaga ręki
 
@@ -281,7 +275,7 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 - **Menu bar** — Focus, Screen Mirroring, Display, Sound, Now Playing, Timer:
   brak stabilnego klucza; ustaw ręcznie.
 - **Locale i klawiatura PL** — `com.apple.HIToolbox` nie jest zarządzane.
-- **App Store** — `masApps` nieużywane; logowanie i zakupy ręcznie.
+- **Gatekeeper** — ustawiasz w System Settings → Privacy & Security.
 
 ### Odświeżanie
 
@@ -290,9 +284,6 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 - Dark mode, akcent, Liquid Glass — najlepiej wylogować się.
 - Ręczna zmiana suwaka w UI zostanie nadpisana przy następnym switchu dla
   kluczy zarządzanych przez Nix.
-
-> `spctl --global-disable` wyłącza ocenę aplikacji („Anywhere”). To świadomy
-> kompromis bezpieczeństwa. Na macOS 27 nie ma już `--master-disable`.
 
 ## Tapety
 
@@ -315,14 +306,15 @@ Zarządzane w `hosts/mac-mini/defaults.nix`.
 make mac           # darwin-rebuild switch
 make mac-build     # sam build
 make mac-rollback  # poprzednia generacja
-make check-all     # nix flake check --all-systems
+make check-all     # nix flake check --no-build --all-systems
 ```
 
 Aktualizacja wejść:
 
 ```console
-nix flake update
-nix flake lock
+nix flake update nixpkgs home-manager nix-darwin
+make check-all
+make mac-build
 ```
 
 Determinate Nix aktualizuje się poza flakiem:
@@ -337,13 +329,10 @@ GC jest automatyczny (Determinate trzyma ok. 30 GB / 5–20% wolnego miejsca).
 
 ## Troubleshooting
 
-**`sudo: nix: command not found`**
-Użyj pełnej ścieżki:
+**Nix jest zainstalowany w innym miejscu**
 
-```console
-sudo /nix/var/nix/profiles/default/bin/nix run \
-  nix-darwin/master#darwin-rebuild -- switch --flake .#mac-mini
-```
+`make mac-build` i `make mac` domyślnie używają ścieżki Determinate Nix.
+W razie potrzeby ustaw `DARWIN_NIX` na pełną ścieżkę do programu `nix`.
 
 **`brew: command not found`**
 Homebrew nie jest instalowane przez nix-darwin. Zainstaluj je i dodaj
@@ -386,26 +375,14 @@ git add -A
 Ewaluacja obu hostów:
 
 ```console
-nix flake lock
-nix flake check --no-build --all-systems
+make check-all
 ```
 
-Build Maca:
+Każdy host zbuduj na jego platformie.
 
 ```console
-darwin-rebuild build --flake .#mac-mini
-```
-
-Jeśli `darwin-rebuild` nie ma jeszcze w `PATH` (przed pierwszym switchem):
-
-```console
-sudo nix run nix-darwin/master#darwin-rebuild -- build --flake .#mac-mini
-```
-
-ThinkPad buduje się na ThinkPadzie:
-
-```console
-sudo nixos-rebuild build --flake .#thinkpad
+make mac-build    # macOS
+make linux-build  # NixOS
 ```
 
 ## Linki

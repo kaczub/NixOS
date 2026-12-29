@@ -179,10 +179,11 @@ Important niri files:
 
 ```console
 make update        # nixos-rebuild switch
+make linux-build   # nixos-rebuild build
 make test          # nixos-rebuild test
 make check         # nix flake check --no-build
 make fmt           # alejandra
-make clean         # system and user GC
+make clean         # store GC, keeps profile generations
 make noctalia-export
 ```
 

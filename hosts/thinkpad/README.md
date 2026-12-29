@@ -189,10 +189,11 @@ Ważne pliki niri:
 
 ```console
 make update        # nixos-rebuild switch
+make linux-build   # nixos-rebuild build
 make test          # nixos-rebuild test
 make check         # nix flake check --no-build
 make fmt           # alejandra
-make clean         # GC systemu i użytkownika
+make clean         # GC nieużywanych ścieżek, zachowuje generacje
 make noctalia-export
 ```
 

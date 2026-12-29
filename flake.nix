@@ -35,6 +35,8 @@
       aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.alejandra;
     };
 
+    packages.aarch64-darwin.darwin-rebuild = nix-darwin.packages.aarch64-darwin.darwin-rebuild;
+
     nixosConfigurations = {
       thinkpad = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";

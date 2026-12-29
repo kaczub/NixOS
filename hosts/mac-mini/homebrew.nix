@@ -11,35 +11,38 @@
       upgrade = false;
     };
 
-    # CLI, których nie dostarcza Nix (reszta jest w hm-modules/shared
-    # lub hm-modules/darwin). Obecne w `brew leaves`.
+    # Formuły Homebrew dla Maca.
     brews = [
       "f3"
       "gh"
       "mpv"
+      "nicotine-plus"
       "nmap"
       "node"
       "uv"
     ];
 
-    # GUI z /Applications. Przy pierwszym `darwin-rebuild` Homebrew
-    # adoptuje już zainstalowane aplikacje (brew bundle robi to samo).
+    # Aplikacje macOS oraz pakiety dystrybuowane jako caski.
     casks = [
       "android-platform-tools"
       "appcleaner"
       "betterdisplay"
       "bitwarden"
       "brave-browser"
+      "chatgpt"
+      "codex" # Codex CLI
       "discord"
       "ghostty"
       "google-chrome"
       "handbrake-app"
       "keka"
+      "localsend"
       "lunar-client"
       "macusb"
       "obs"
       "obsidian"
       "opencode-desktop"
+      "openmtp"
       "prismlauncher"
       "protonvpn"
       "sanesidebuttons"
@@ -48,11 +51,9 @@
       "whatsapp"
     ];
 
-    # Poza Nixem, instalowane ręcznie / z App Store:
-    #   Amphetamine
-    #   uBlock Origin Lite
-    #   Nicotine+
-    #   DisableCtrlClick
-    #   Python 3.14 (python.org)
+    masApps = {
+      Amphetamine = 937984704;
+      "uBlock Origin Lite" = 6745342698;
+    };
   };
 }

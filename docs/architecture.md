@@ -17,7 +17,7 @@ Jak flake, Home Manager i moduły hostów składają się w całość.
 
 ## Flake
 
-`flake.nix` ma dwa wyjścia systemowe i jedno wspólne narzędzie formatujące.
+`flake.nix` udostępnia konfiguracje dwóch hostów, formatery i pakiet do pierwszej instalacji macOS.
 
 | Input | Rola |
 |---|---|
@@ -31,6 +31,7 @@ Jak flake, Home Manager i moduły hostów składają się w całość.
 |---|---|
 | `nixosConfigurations.thinkpad` | NixOS, `x86_64-linux` |
 | `darwinConfigurations.mac-mini` | macOS, `aarch64-darwin` |
+| `packages.aarch64-darwin.darwin-rebuild` | `darwin-rebuild` do instalacji i aktualizacji macOS |
 | `formatter.x86_64-linux` | alejandra na ThinkPadzie |
 | `formatter.aarch64-darwin` | alejandra na Macu |
 
@@ -78,7 +79,7 @@ prób budowania niri na macOS.
 | `hosts/thinkpad/home.nix` | wspólna baza + `hm-modules/linux`, katalog domowy per host |
 | `hosts/mac-mini/configuration.nix` | `hostPlatform`, `stateVersion = 7`, `primaryUser`, fish, fonty |
 | `hosts/mac-mini/homebrew.nix` | casks i brews |
-| `hosts/mac-mini/defaults.nix` | `system.defaults`, Gatekeeper, klawiatura |
+| `hosts/mac-mini/defaults.nix` | `system.defaults`, klawiatura |
 | `hosts/mac-mini/home.nix` | wspólna baza + `hm-modules/darwin`, katalog domowy per host |
 
 Home Manager jest podłączony jako moduł systemowy:
@@ -135,11 +136,11 @@ Na ThinkPadzie nadal działa upstream Nix z NixOS.
 ```console
 # na ThinkPadzie
 nix flake check --no-build
-sudo nixos-rebuild build --flake .#thinkpad
+make linux-build
 
 # na Macu
 nix flake check --no-build
-darwin-rebuild build --flake .#mac-mini
+make mac-build
 ```
 
 `--all-systems` na dowolnej maszynie sprawdza oba hosty:

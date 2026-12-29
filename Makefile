@@ -1,7 +1,8 @@
-.PHONY: update update-flake test clean check check-all fmt noctalia-export mac mac-build mac-rollback
+.PHONY: update update-flake test linux-build clean check check-all fmt noctalia-export mac mac-build mac-rollback
 
 NIXOS_HOST ?= thinkpad
 MAC_HOST ?= mac-mini
+DARWIN_NIX ?= /nix/var/nix/profiles/default/bin/nix
 
 # Zgodność wstecz: make update HOST=...
 HOST ?= $(NIXOS_HOST)
@@ -12,12 +13,14 @@ update:
 test:
 	sudo nixos-rebuild test --flake .#$(HOST)
 
+linux-build:
+	nixos-rebuild build --flake .#$(HOST)
+
 update-flake:
 	nix flake update
 
 clean:
-	nix-collect-garbage -d
-	sudo nix-collect-garbage -d
+	nix-collect-garbage
 
 check:
 	nix flake check --no-build
@@ -33,10 +36,10 @@ noctalia-export:
 
 # macOS / nix-darwin
 mac:
-	sudo darwin-rebuild switch --flake .#$(MAC_HOST)
+	sudo "$(DARWIN_NIX)" run --no-update-lock-file .#darwin-rebuild -- switch --no-update-lock-file --flake .#$(MAC_HOST)
 
 mac-build:
-	darwin-rebuild build --flake .#$(MAC_HOST)
+	"$(DARWIN_NIX)" run --no-update-lock-file .#darwin-rebuild -- build --no-update-lock-file --flake .#$(MAC_HOST)
 
 mac-rollback:
-	sudo darwin-rebuild --rollback
+	sudo /run/current-system/sw/bin/darwin-rebuild --rollback

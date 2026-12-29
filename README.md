@@ -79,7 +79,9 @@ próbuje zbudować niri na Darwinie ani dconf na Macu.
 | Cel | Linux | macOS |
 |---|---|---|
 | Przełącz system | `make update` | `make mac` |
-| Zbuduj bez aktywacji | `make test` | `make mac-build` |
+| Zbuduj bez aktywacji | `make linux-build` | `make mac-build` |
+| Aktywuj do restartu | `make test` | — |
+| Usuń nieużywane ścieżki, zachowaj generacje | `make clean` | `make clean` |
 | Rollback | — | `make mac-rollback` |
 | Sprawdź flake | `make check` | `make check-all` |
 | Formatowanie | `make fmt` | `make fmt` |

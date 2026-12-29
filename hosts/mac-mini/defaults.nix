@@ -64,13 +64,6 @@
     remapCapsLockToEscape = true;
   };
 
-  # Gatekeeper: "Anywhere". Na macOS 27 komenda to --global-disable
-  # (--master-disable już nie istnieje).
-  system.activationScripts.gatekeeper.text = ''
-    spctl --global-disable
-    defaults write /Library/Preferences/com.apple.security GKAutoRearm -bool false
-  '';
-
   # Poza Nixem (brak stabilnego klucza / wymaga parowania):
   #   - Apple Watch unlock: System Settings > Login Password / Touch ID & Password
   #   - Control Center: kolejność, rozmiary i "Show When Active" — macOS 27
