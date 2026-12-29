@@ -33,7 +33,6 @@ in {
       // także gdy okno zajmuje całą szerokość ekranu.
       window-rule {
         match app-id=r#"^([Vv]esktop|brave-origin|com\.brave\.Origin|spotify|code|ai\.opencode\.desktop)$"#
-        draw-border-with-background false
         clip-to-geometry true
       }
 

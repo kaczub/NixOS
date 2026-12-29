@@ -20,7 +20,6 @@
 
   networking = {
     hostName = "mac-mini";
-    localHostName = "mac-mini";
     computerName = "Mac mini";
   };
 

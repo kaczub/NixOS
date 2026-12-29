@@ -19,7 +19,6 @@ in {
   imports = [
     ./fastfetch.nix
     ./ghostty.nix
-    ./packages.nix
   ];
 
   # Po instalacji aplikacji pomiń brakujące i odśwież Dock tylko przy zmianie.

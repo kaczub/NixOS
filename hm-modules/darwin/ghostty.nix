@@ -3,7 +3,6 @@
     enable = true;
     # Ghostty instaluje Homebrew (hosts/mac-mini/homebrew.nix).
     package = null;
-    enableFishIntegration = true;
 
     settings = {
       # JetBrainsMono Nerd Font uzupełnia ikony w prompcie.
@@ -11,7 +10,6 @@
         "SF Mono"
         "JetBrainsMono Nerd Font"
       ];
-      font-size = 13;
       font-thicken = true;
 
       # Wygląd okna
